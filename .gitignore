@@ -1,1 +1,4 @@
-READMEE.md
+*.exe
+*.o
+monitor_history.csv
+*.md
