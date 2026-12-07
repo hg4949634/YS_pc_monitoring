@@ -60,7 +60,7 @@ void print_pc(const PCStatus *pc);
 #define GIB (1024.0 * 1024.0 * 1024.0)
 #define MIB (1024.0 * 1024.0)
 
-/* FILETIME의 상위/하위 32비트를 하나의 64비트 시간으로 합친다. */
+
 static unsigned long long to_number(FILETIME t) {
     return ((unsigned long long)t.dwHighDateTime << 32) | t.dwLowDateTime;
 }
@@ -140,7 +140,7 @@ typedef struct {
     wchar_t name[MAX_PATH];
 } Process;
 
-/* 삽입 정렬 방식으로 RAM 상위 10개만 유지한다. */
+
 static void insert_top(Process top[], int *count, Process p) {
     int pos = 0;
     while (pos < *count && (top[pos].bytes > p.bytes ||
@@ -201,7 +201,7 @@ void print_top_processes(void) {
  * 상태 진단, 통계, CSV 입출력
  * ============================================================ */
 static const char *names[] = {"CPU", "RAM", "Highest disk usage"};
-/* 기준은 실습용으로 정한 임의의 값이다. */
+
 Level get_level(int metric, double percent) {
     static const double caution[] = {70, 75, 80};
     static const double warning[] = {80, 85, 90};
@@ -304,7 +304,7 @@ int read_history(const char *path, Stats s[METRIC_COUNT], unsigned long *skipped
 /* ============================================================
  * 사용자 입력, 반복 측정, 메인 메뉴
  * ============================================================ */
-/* scanf 대신 한 줄씩 읽어서 잘못된 입력을 처리한다. */
+
 static int input_int(const char *prompt, int low, int high, int *value) {
     char line[80];
     for (;;) {
