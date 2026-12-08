@@ -375,3 +375,4 @@ int main(void) {
     }
     return 0;
 }
+/*gcc -std=c11 -Wall -Wextra pc_monitor.c -o pc_monitor.exe -lpsapi*/
